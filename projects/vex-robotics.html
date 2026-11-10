@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vex Robotics | Rahul Balel</title>
+  <meta name="description" content="[SHORT DESCRIPTION OF YOUR PORTFOLIO FOR SEARCH ENGINES]">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== HEADER (keep identical on every page) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="../index.html">Rahul Balel</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../about.html">About Me</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../career-goals.html">Career Goals</a></li>
+          <li><a href="../projects.html" aria-current="page">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="container">
+      <header class="page-header">
+        <a class="back-link" href="../projects.html">← Back to Projects</a>
+        <h1>Vex Robotics</h1>
+        <p class="lead">VEX Robotics: High Stakes (Team 1961Z) | Lead Programmer</p>
+
+        <!-- Optional banner image; delete this <div> if not needed. -->
+        <div class="img-frame project-hero-img" data-label="[BANNER IMAGE: assets/images/vex-robotics-banner.jpg]">
+          <img src="../assets/images/vex-robotics-banner.jpg?v=2" alt="[ALT TEXT: describe the banner image]">
+        </div>
+      </header>
+
+      <section class="section prose" aria-labelledby="summary">
+        <h2 id="summary">Summary</h2>
+        <p>During the 2024–25 VEX V5 High Stakes season, I was the programmer for Team 1961Z. I wrote all of the robot’s competition code in C++ using the PROS framework and the EZ-Template library, covering both driver control and the autonomous routines that run in the opening 15 seconds of every match.</p>
+        <p><strong>Robot control.</strong> I organized the code into separate modules for each mechanism: a two-motor intake, a “Lady Brown” lift arm that scores rings on wall stakes, a dual-piston mobile goal clamp, a pneumatic intake lift, and a “doinker” arm for clearing rings out of corners. To make driving easier under pressure, I programmed one-button macros. One sends the lift to preset load and score positions and briefly reverses the intake first so the ring releases cleanly. Another pulses the intake to seat a ring without jamming it.</p>
+        <p><strong>Autonomous pathing.</strong> I wrote eight autonomous routines, one for each starting position (positive and negative corners on both red and blue). Each has a separate version for qualification matches and for eliminations. The qualification routines are designed to earn the Autonomous Win Point: they clamp a mobile goal, collect and score rings from nearby stacks, use the intake lift to grab the top ring off a stack, and end touching the ladder. The elimination routines instead go for points and field control, for example sweeping rings out of the positive corner with the doinker and parking the goal there. I also wrote a full skills routine that fills and places multiple mobile goals and scores on the wall stakes.</p>
+        <p><strong>Tuning and testing.</strong> The robot navigates using PID control on a six-motor drivetrain, with an inertial sensor for heading. I tuned the drive, turn, swing, and heading PID constants myself, calibrated the IMU scaling, and set exit conditions and motion chaining so the robot could move between movements faster without losing accuracy. For practice, I set up an on-screen autonomous selector and a controller shortcut that runs any routine on demand. Before competition, I disabled that shortcut so it couldn’t trigger accidentally during a match.</p>
+      </section>
+
+      <section class="section prose" aria-labelledby="accomplishments">
+        <h2 id="accomplishments">Accomplishments</h2>
+        <p><strong>VEX Robotics: Team 1961Z | Lead Programmer (3 Years)</strong></p>
+        <ul>
+          <li><strong>3× State Championship Qualifier:</strong> qualified for the state championship in all three seasons</li>
+          <li><strong>Robot Skills Champion:</strong> won first place in the Robot Skills Challenge with an autonomous skills routine I wrote, which runs for a full 60 seconds with no driver input</li>
+          <li><strong>2× Tournament Finalist:</strong> reached the final round at two competitions</li>
+          <li>76–49–1 match record across three seasons of competition</li>
+        </ul>
+      </section>
+
+      <nav class="project-footer-nav" aria-label="Project navigation">
+        <a class="btn btn-outline" href="../projects.html">← Back to Projects</a>
+      </nav>
+    </article>
+  </main>
+
+  <!-- ===== FOOTER (keep identical on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> Rahul Balel</p>
+      <ul class="footer-links">
+        <li><a href="mailto:rbalel6@gatech.edu">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/rahulbalel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/rbalel16" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

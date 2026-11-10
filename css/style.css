@@ -1,0 +1,532 @@
+/* ==========================================================================
+   ePortfolio — shared stylesheet
+   Theme: Georgia Tech colors (Navy, Tech Gold, White).
+   --accent (navy) is used for links, buttons and text accents on white.
+   --gold is used for highlights: header/footer trim, badges, roadmap dots.
+   Gold is too light for text on white (fails contrast), so only use it as
+   text on navy, or as a background behind navy text.
+   ========================================================================== */
+
+:root {
+  --navy: #003057;            /* Georgia Tech Navy */
+  --gold: #B3A369;            /* Georgia Tech Tech Gold */
+  --gold-light: #d6cba1;      /* lighter gold for hover on navy */
+  --accent: var(--navy);      /* <-- main accent color */
+  --accent-dark: color-mix(in srgb, var(--accent) 80%, black);  /* hover shade, derived automatically */
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, white);  /* light tint, derived automatically */
+
+  --text: #1c1f24;
+  --text-muted: #555c66;
+  --bg: #ffffff;
+  --bg-alt: #f7f6f1;
+  --border: #e4e1d6;
+
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-body);
+
+  --max-width: 1080px;
+  --radius: 10px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 6px 20px rgba(0, 0, 0, 0.06);
+  --header-height: 68px;
+}
+
+/* ---------- Reset / base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main { flex: 1; }
+
+img, video, iframe { max-width: 100%; display: block; }
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.6em;
+}
+h1 { font-size: clamp(2rem, 4.5vw, 2.75rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 1.75rem); margin-top: 0.4em; }
+h3 { font-size: 1.15rem; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--accent-dark); }
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 100;
+}
+.skip-link:focus { left: 1rem; top: 1rem; color: #fff; }
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Placeholder text styling — makes [PLACEHOLDERS] easy to spot.
+   You can delete the .placeholder class from elements once filled in. */
+.placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ---------- Header / navigation ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--navy);
+  border-bottom: 3px solid var(--gold);
+}
+.site-header :focus-visible, .site-footer :focus-visible { outline-color: var(--gold); }
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--header-height);
+  gap: 1rem;
+}
+
+.site-name {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.site-name:hover { color: var(--gold); }
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.97rem;
+}
+.nav-list a:hover { background: rgba(255, 255, 255, 0.08); color: var(--gold-light); }
+
+/* Current page highlight */
+.nav-list a[aria-current="page"] {
+  color: var(--navy);
+  background: var(--gold);
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 6px;
+  padding: 0.5rem;
+  cursor: pointer;
+  color: #fff;
+}
+.nav-toggle-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  margin: 4px 0;
+  transition: transform 0.2s, opacity 0.2s;
+}
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+@media (max-width: 760px) {
+  .nav-toggle { display: block; }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--navy);
+    border-bottom: 3px solid var(--gold);
+    box-shadow: var(--shadow);
+    display: none;
+  }
+  .site-nav.is-open { display: block; }
+
+  .nav-list {
+    flex-direction: column;
+    padding: 0.5rem 1.25rem 1rem;
+  }
+  .nav-list a { padding: 0.75rem 0.85rem; }
+
+  /* Without JavaScript, keep the menu visible so nav still works */
+  .no-js .nav-toggle { display: none; }
+  .no-js .site-nav { position: static; display: block; box-shadow: none; border: 0; }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 3px solid var(--gold);
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.92rem;
+  padding: 2rem 0;
+  margin-top: 4rem;
+}
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+.footer-inner p { margin: 0; }
+.footer-links { list-style: none; display: flex; gap: 1.25rem; margin: 0; padding: 0; }
+.footer-links a { color: #fff; }
+.footer-links a:hover { color: var(--gold-light); }
+
+/* ---------- Generic sections ---------- */
+.page-header {
+  padding: 3.5rem 0 1.5rem;
+}
+.page-header h1::after, .hero h1::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 0.9rem;
+  background: var(--gold);
+  border-radius: 2px;
+}
+.page-header .lead {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+
+.section { padding: 1.5rem 0; }
+.section + .section { border-top: 1px solid var(--border); }
+
+.prose > * { max-width: 70ch; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.97rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+
+.btn-outline { background: transparent; color: var(--accent); }
+.btn-outline:hover { background: var(--accent-soft); color: var(--accent-dark); border-color: var(--accent-dark); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+
+/* ---------- Image placeholders ----------
+   If an image file is missing, main.js adds .img-missing to its frame so
+   you see a labelled box instead of a broken-image icon. */
+.img-frame {
+  position: relative;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.img-frame img { width: 100%; height: 100%; object-fit: cover; }
+.img-frame.img-missing img { display: none; }
+.img-frame.img-missing::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-style: italic;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 12px, rgba(0,0,0,0.025) 12px 24px),
+    var(--bg-alt);
+}
+
+/* ---------- Home: hero ---------- */
+.hero {
+  padding: 4.5rem 0 3rem;
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+.hero-eyebrow {
+  color: var(--accent);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+.hero-text .welcome { font-size: 1.15rem; color: var(--text-muted); }
+.hero-text ul.welcome { padding-left: 1.2rem; }
+.headshot {
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  max-width: 340px;
+  width: 100%;
+  justify-self: center;
+}
+
+@media (max-width: 760px) {
+  .hero { padding-top: 2.5rem; }
+  .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .headshot { max-width: 220px; order: -1; }
+}
+
+/* ---------- About ---------- */
+.about-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+.about-photo { aspect-ratio: 4 / 5; }
+@media (max-width: 760px) {
+  .about-layout { grid-template-columns: 1fr; gap: 2rem; }
+  .about-photo { max-width: 320px; }
+}
+
+/* ---------- Resume ---------- */
+/* Pages are drawn as plain images by PDF.js (see resume.html). */
+.resume-pages {
+  width: 100%;
+  max-width: 850px;
+  margin: 2rem auto 0;
+  padding: 0 1.25rem;
+}
+.resume-page-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: #fff;
+}
+/* Fallback embed, only used if PDF.js can't load */
+.resume-frame {
+  display: block;
+  width: 100%;
+  height: calc(100vh - var(--header-height));
+  min-height: 600px;
+  border: 0;
+}
+
+/* ---------- Career goals: roadmap timeline ---------- */
+.roadmap {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  position: relative;
+}
+.roadmap::before {               /* the vertical line */
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: var(--border);
+}
+.roadmap-stage {
+  position: relative;
+  padding: 0 0 2rem 3.25rem;
+}
+.roadmap-stage:last-child { padding-bottom: 0; }
+.roadmap-stage::before {          /* the dot */
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 4px solid var(--gold);
+}
+.roadmap-stage:last-child::before { background: var(--gold); }
+.roadmap-label {
+  display: inline-block;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.25rem;
+}
+.roadmap-card {
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.25rem;
+}
+.roadmap-card h3 { margin-bottom: 0.4rem; }
+.roadmap-card p:last-child, .roadmap-card ul:last-child { margin-bottom: 0; }
+.roadmap-card ul { padding-left: 1.2rem; margin: 0 0 1em; }
+
+/* ---------- Projects grid ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s;
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+  border-color: var(--gold);
+  color: var(--text);
+}
+.project-card .img-frame {
+  aspect-ratio: 16 / 10;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+}
+.project-card-body { padding: 1.1rem 1.25rem 1.3rem; }
+.project-card h2 { font-size: 1.15rem; margin: 0 0 0.35rem; }
+.project-card p { margin: 0; color: var(--text-muted); font-size: 0.97rem; }
+.project-card .card-cta {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+.project-card.is-featured { border: 2px solid var(--gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card, .nav-toggle-bar { transition: none; }
+  .project-card:hover { transform: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- Individual project page ---------- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.back-link:hover { text-decoration: underline; }
+
+.project-hero-img { aspect-ratio: 16 / 8; margin: 1.5rem 0 1rem; }
+/* Add "full" to a banner's class list to show the WHOLE image (no cropping),
+   at its natural shape, capped at 600px tall. */
+.project-hero-img.full { aspect-ratio: auto; width: fit-content; max-width: 100%; }
+.project-hero-img.full img { width: auto; height: auto; max-width: 100%; max-height: 600px; object-fit: contain; }
+.project-hero-img.full.img-missing { width: 100%; aspect-ratio: 16 / 8; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin: 1rem 0 0;
+}
+.gallery figure { margin: 0; }
+.gallery .img-frame { aspect-ratio: 4 / 3; }
+.gallery figcaption {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+.video-wrapper {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  margin-top: 1rem;
+}
+.video-wrapper iframe,
+.video-wrapper video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.project-footer-nav {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discovery Project | Rahul Balel</title>
+  <meta name="description" content="[SHORT DESCRIPTION OF YOUR PORTFOLIO FOR SEARCH ENGINES]">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== HEADER (keep identical on every page) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="../index.html">Rahul Balel</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../about.html">About Me</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../career-goals.html">Career Goals</a></li>
+          <li><a href="../projects.html" aria-current="page">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="container">
+      <header class="page-header">
+        <a class="back-link" href="../projects.html">← Back to Projects</a>
+        <h1>Discovery Project</h1>
+      </header>
+
+      <section class="section prose" aria-labelledby="summary">
+        <h2 id="summary">Arduino LCD Arcade Game Console &amp; Reaction Tester</h2>
+        <p><strong>ECE 1100 Discovery Project · Georgia Tech</strong></p>
+        <p>For my Discovery Project, I’m building a handheld retro gaming console powered by an Arduino and a 16x2 LCD display. Players use color-coded tactile pushbuttons to play mini games drawn right on the screen. In the main game, you jump over obstacles that keep coming at you while the console keeps your score.</p>
+
+        <h3>Key features</h3>
+        <ul>
+          <li><strong>Custom sprites:</strong> The player and obstacle graphics are custom bitmapped characters, sent to the LCD over a parallel digital bus.</li>
+          <li><strong>Responsive controls:</strong> Debounced pushbutton inputs are designed to give zero false triggers and no noticeable input lag.</li>
+          <li><strong>Reaction-time mode:</strong> A separate reflex mode measures how fast you press a button, down to the millisecond.</li>
+          <li><strong>Sound effects:</strong> A buzzer plays different tones for jumps, score milestones, and collisions. The tones use non-blocking timing, so the game never pauses for sound.</li>
+          <li><strong>Fully portable:</strong> It runs on 9V battery power without a computer, inside a custom 3D-printed enclosure.</li>
+        </ul>
+
+        <p><strong>Built with:</strong> Arduino Uno/Nano, 16x2 LCD, SPST pushbuttons, buzzer, LEDs, potentiometer, protoboard, and a 3D-printed PLA enclosure. I prototyped it at Georgia Tech’s Interdisciplinary Design Commons (the Hive).</p>
+        <p><strong>Skills developed:</strong> Parallel bus interfacing · Digital input conditioning (debouncing) · Non-blocking embedded programming · Physical prototyping · Bench diagnostics</p>
+      </section>
+
+      <nav class="project-footer-nav" aria-label="Project navigation">
+        <a class="btn btn-outline" href="../projects.html">← Back to Projects</a>
+      </nav>
+    </article>
+  </main>
+
+  <!-- ===== FOOTER (keep identical on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> Rahul Balel</p>
+      <ul class="footer-links">
+        <li><a href="mailto:rbalel6@gatech.edu">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/rahulbalel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/rbalel16" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

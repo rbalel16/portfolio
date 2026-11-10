@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[PROJECT TITLE] | Rahul Balel</title>
+  <meta name="description" content="[SHORT DESCRIPTION OF YOUR PORTFOLIO FOR SEARCH ENGINES]">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== HEADER (keep identical on every page) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="../index.html">Rahul Balel</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../about.html">About Me</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../career-goals.html">Career Goals</a></li>
+          <li><a href="../projects.html" aria-current="page">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       PROJECT PAGE TEMPLATE
+       1. Copy this file to projects/your-project-name.html
+       2. Replace every [PLACEHOLDER]
+       3. Add an entry for it in js/projects.js
+       Paths here start with ../ because this page lives in the projects/ folder.
+       ========================================================================== -->
+
+  <main id="main">
+    <article class="container">
+      <header class="page-header">
+        <a class="back-link" href="../projects.html">← Back to Projects</a>
+        <h1>[PROJECT TITLE]</h1>
+        <p class="lead placeholder">[SHORT ONE- OR TWO-SENTENCE SUMMARY OF THE PROJECT]</p>
+
+        <!-- Optional banner image; delete this <div> if not needed. -->
+        <div class="img-frame project-hero-img" data-label="[BANNER IMAGE: assets/images/project-banner.jpg]">
+          <img src="../assets/images/project-banner.jpg" alt="[ALT TEXT: describe the banner image]">
+        </div>
+      </header>
+
+      <section class="section prose" aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <p class="placeholder">[OVERVIEW GOES HERE]</p>
+      </section>
+
+      <section class="section prose" aria-labelledby="problem">
+        <h2 id="problem">The Problem</h2>
+        <p class="placeholder">[THE PROBLEM GOES HERE]</p>
+      </section>
+
+      <section class="section prose" aria-labelledby="process">
+        <h2 id="process">The Process</h2>
+        <p class="placeholder">[THE PROCESS GOES HERE]</p>
+      </section>
+
+      <section class="section prose" aria-labelledby="outcome">
+        <h2 id="outcome">The Outcome</h2>
+        <p class="placeholder">[THE OUTCOME GOES HERE]</p>
+      </section>
+
+      <!-- ===== IMAGE GALLERY =====
+           Put images in assets/images/ and update the src, alt, and caption.
+           At least ONE image must be your own photo of the project.
+           Copy/delete <figure> blocks to change the number of images. -->
+      <section class="section" aria-labelledby="gallery">
+        <h2 id="gallery">Gallery</h2>
+        <div class="gallery">
+          <figure>
+            <div class="img-frame" data-label="[YOUR OWN PHOTO: assets/images/project-1.jpg]">
+              <img src="../assets/images/project-1.jpg" alt="[ALT TEXT: describe your photo of the project]" loading="lazy">
+            </div>
+            <figcaption class="placeholder">[CAPTION 1: your own photo of the project]</figcaption>
+          </figure>
+          <figure>
+            <div class="img-frame" data-label="[IMAGE: assets/images/project-2.jpg]">
+              <img src="../assets/images/project-2.jpg" alt="[ALT TEXT: describe image 2]" loading="lazy">
+            </div>
+            <figcaption class="placeholder">[CAPTION 2]</figcaption>
+          </figure>
+          <figure>
+            <div class="img-frame" data-label="[IMAGE: assets/images/project-3.jpg]">
+              <img src="../assets/images/project-3.jpg" alt="[ALT TEXT: describe image 3]" loading="lazy">
+            </div>
+            <figcaption class="placeholder">[CAPTION 3]</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===== OPTIONAL VIDEO (BEGIN) =====
+           Not using a video? Delete everything from "OPTIONAL VIDEO (BEGIN)"
+           down to "OPTIONAL VIDEO (END)".
+           Use ONE of the two options below and delete the other. -->
+      <section class="section" aria-labelledby="video">
+        <h2 id="video">Video</h2>
+
+        <!-- Option A: YouTube. Replace VIDEO_ID with the code after "v=" in the YouTube URL. -->
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/VIDEO_ID"
+            title="[VIDEO TITLE]"
+            loading="lazy"
+            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+
+        <!-- Option B: Local video file in assets/videos/ (MP4 recommended).
+        <div class="video-wrapper">
+          <video controls preload="metadata" poster="../assets/images/project-video-poster.jpg">
+            <source src="../assets/videos/project-video.mp4" type="video/mp4">
+            Your browser does not support embedded video.
+            <a href="../assets/videos/project-video.mp4">Download the video</a>.
+          </video>
+        </div>
+        -->
+
+        <p class="placeholder">[OPTIONAL VIDEO CAPTION / DESCRIPTION]</p>
+      </section>
+      <!-- ===== OPTIONAL VIDEO (END) ===== -->
+
+      <nav class="project-footer-nav" aria-label="Project navigation">
+        <a class="btn btn-outline" href="../projects.html">← Back to Projects</a>
+      </nav>
+    </article>
+  </main>
+
+  <!-- ===== FOOTER (keep identical on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> Rahul Balel</p>
+      <ul class="footer-links">
+        <li><a href="mailto:rbalel6@gatech.edu">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/rahulbalel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/rbalel16" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

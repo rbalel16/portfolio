@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ContactVault | Rahul Balel</title>
+  <meta name="description" content="[SHORT DESCRIPTION OF YOUR PORTFOLIO FOR SEARCH ENGINES]">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ===== HEADER (keep identical on every page) ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-name" href="../index.html">Rahul Balel</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="nav-list">
+          <li><a href="../about.html">About Me</a></li>
+          <li><a href="../resume.html">Resume</a></li>
+          <li><a href="../career-goals.html">Career Goals</a></li>
+          <li><a href="../projects.html" aria-current="page">Projects</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="container">
+      <header class="page-header">
+        <a class="back-link" href="../projects.html">← Back to Projects</a>
+        <h1>ContactVault</h1>
+
+        <!-- Optional banner image; delete this <div> if not needed. -->
+        <div class="img-frame project-hero-img full" data-label="[BANNER IMAGE: assets/images/contactvault-banner.jpg]">
+          <img src="../assets/images/contactvault-banner.jpg?v=2" alt="[ALT TEXT: describe the banner image]">
+        </div>
+      </header>
+
+      <section class="section prose" aria-labelledby="summary">
+        <h2 id="summary">Summary</h2>
+        <p>Contact Vault was my first full-stack project, where I connected a frontend I built myself to a backend I built myself. It started as a simple contact list: a React interface that talks to a Python Flask REST API, which saves contacts to a SQLite database. Building it showed me how the pieces of a web app fit together. A button click in the browser becomes an HTTP request, the server handles it, and the change ends up stored in a database.</p>
+        <p>Toward the end, I wanted to make the app secure enough for multiple users, so I added user accounts and Role-Based Access Control (RBAC). Users can register and log in with their username or email. Passwords are hashed before they’re stored, and sessions use JWT tokens: a short-lived access token plus a refresh token kept in an HttpOnly cookie, so users stay logged in safely. When someone logs out, their token is revoked so it can’t be reused.</p>
+        <p>RBAC means users see different things depending on their role. A standard user can only view and edit their own contacts. An admin can manage every user’s contacts and use an admin dashboard to view the user directory and change user roles. I built safeguards into the system too, like stopping the only admin from accidentally removing their own admin access.</p>
+        <p><strong>Built with:</strong> React · Vite · React Router · Python · Flask · SQLAlchemy · SQLite · JWT authentication</p>
+        <p><strong>What I learned:</strong> How the frontend and backend communicate through REST APIs · Designing database models and relationships · Authentication and secure session handling · Enforcing access control on both the server and the client</p>
+      </section>
+
+      <nav class="project-footer-nav" aria-label="Project navigation">
+        <a class="btn btn-outline" href="../projects.html">← Back to Projects</a>
+      </nav>
+    </article>
+  </main>
+
+  <!-- ===== FOOTER (keep identical on every page) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> Rahul Balel</p>
+      <ul class="footer-links">
+        <li><a href="mailto:rbalel6@gatech.edu">Email</a></li>
+        <li><a href="https://www.linkedin.com/in/rahulbalel" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/rbalel16" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
