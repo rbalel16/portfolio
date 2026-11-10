@@ -23,7 +23,7 @@ const PROJECTS = [
     title: "Discovery Project",
     description: "Arduino LCD Arcade Game Console & Reaction Tester",
     thumbnail: "assets/images/discovery-thumb.jpg",
-    thumbnailAlt: "[ALT TEXT: describe the Discovery Project thumbnail image]",
+    thumbnailAlt: "Chalkboard drawing of a progress bar labeled Work in Progress",
     link: "projects/discovery-project.html",
     featured: true
   },
@@ -31,7 +31,7 @@ const PROJECTS = [
     title: "ContactVault",
     description: "Full-Stack Contact Manager with JWT Authentication & Role-Based Access Control",
     thumbnail: "assets/images/contactvault-thumb.jpg?v=2",
-    thumbnailAlt: "[ALT TEXT: describe the ContactVault thumbnail image]",
+    thumbnailAlt: "ContactVault logo with a JWT + RBAC badge",
     link: "projects/contactvault.html",
     featured: false
   },
@@ -39,7 +39,7 @@ const PROJECTS = [
     title: "Vex Robotics",
     description: "Robot and Autonomous Pathing Code for the VEX V5 VRC 24-25 High Stakes Season",
     thumbnail: "assets/images/vex-robotics-thumb.jpg?v=2",
-    thumbnailAlt: "[ALT TEXT: describe the Vex Robotics thumbnail image]",
+    thumbnailAlt: "VEX V5 Robotics Competition High Stakes logo with stacked game rings",
     link: "projects/vex-robotics.html",
     featured: false
   }
