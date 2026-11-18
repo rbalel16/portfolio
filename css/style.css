@@ -357,6 +357,18 @@ a:hover { color: var(--accent-dark); }
   box-shadow: var(--shadow);
   background: #fff;
 }
+/* Download button row above the resume, aligned with the pages */
+.resume-actions {
+  max-width: 850px;
+  margin: 2rem auto 0;
+  padding: 0 1.25rem;
+  display: flex;
+  justify-content: flex-end;
+}
+.resume-actions + .resume-pages { margin-top: 1rem; }
+@media (max-width: 520px) {
+  .resume-actions .btn { width: 100%; justify-content: center; }
+}
 /* Fallback embed, only used if PDF.js can't load */
 .resume-frame {
   display: block;
