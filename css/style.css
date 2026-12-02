@@ -771,3 +771,14 @@ span.edit-note { display: inline; padding: 0.1rem 0.35rem; line-height: 2; -webk
 @media (max-width: 520px) {
   .figure-grid { grid-template-columns: 1fr; }
 }
+
+/* Demo video (landscape): full column width */
+.demo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
