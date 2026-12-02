@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Discovery Project | Rahul Balel</title>
   <meta name="description" content="Rahul Balel's ECE 1100 Discovery Project: an Arduino LCD arcade game console and reaction tester.">
-  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/style.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -86,20 +86,44 @@
           <figcaption>The finished build running the dino game</figcaption>
         </figure>
 
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr><th scope="col">Part</th><th scope="col">Role</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>Arduino Mega 2560</td><td>Microcontroller that runs the game</td></tr>
-              <tr><td>Sunlike SC1602A 16x2 LCD</td><td>Display, driven in 4-bit parallel mode</td></tr>
-              <tr><td>12 mm tactile button (pin D2)</td><td>Jump / select button</td></tr>
-              <tr><td>Adafruit illuminated power-symbol button (pin D3)</td><td>Menu button; hold for 2 seconds to turn off</td></tr>
-              <tr><td>MB-102 solderless breadboard</td><td>Prototyping board for all connections</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <h3>Parts</h3>
+        <ul class="parts-grid">
+          <li class="part-card">
+            <span class="part-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
+            <div class="part-text">
+              <p class="part-name">Arduino Mega 2560</p>
+              <p class="part-role">Microcontroller that runs the game</p>
+            </div>
+          </li>
+          <li class="part-card">
+            <span class="part-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="1.5"/><rect x="5.5" y="9" width="13" height="6" rx=".5"/></svg></span>
+            <div class="part-text">
+              <p class="part-name">Sunlike SC1602A 16x2 LCD</p>
+              <p class="part-role">Display, driven in 4-bit parallel mode</p>
+            </div>
+          </li>
+          <li class="part-card">
+            <span class="part-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="5" width="14" height="14" rx="2"/><circle cx="12" cy="12" r="3.5"/></svg></span>
+            <div class="part-text">
+              <p class="part-name">12 mm tactile button</p>
+              <p class="part-role">Jump / select button</p>
+            </div>
+          </li>
+          <li class="part-card">
+            <span class="part-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3v8"/><path d="M7.1 6.6a7 7 0 1 0 9.8 0"/></svg></span>
+            <div class="part-text">
+              <p class="part-name">Adafruit power-symbol button</p>
+              <p class="part-role">Menu button; hold for 2 seconds to turn off</p>
+            </div>
+          </li>
+          <li class="part-card part-card-wide">
+            <span class="part-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M6 9h12M6 12h12M6 15h12" stroke-dasharray="1 2"/></svg></span>
+            <div class="part-text">
+              <p class="part-name">MB-102 solderless breadboard</p>
+              <p class="part-role">Prototyping board for all connections</p>
+            </div>
+          </li>
+        </ul>
 
         <h3>Features</h3>
         <ul>
@@ -204,12 +228,10 @@ bool wasPressed(Button &amp;b) {
       <section class="section prose discovery-section" id="experience" aria-labelledby="experience-h">
         <h2 id="experience-h">Overall Experience</h2>
 
-        <p class="edit-note">[EDIT: Read this and rewrite it in your own words. It's a starting draft.]</p>
-
         <p>Coming into this project, most of my experience was on the software side, writing robot code for VEX. This project pushed me into the hardware side of computer engineering. My code could be perfect and still not work because of one wire in the wrong breadboard column.</p>
         <p>The biggest lesson was how much the hardware choices drive everything else. Changing the display three times taught me more about voltages, current limits and communication protocols than any single plan would have. It also taught me to test in small steps: I got the buttons working on their own first, then the game logic in the Serial Monitor, then the display, so every problem I hit was easy to isolate.</p>
         <p>Not being able to finish the Gameboy enclosure was the most frustrating part, since it was the piece that would have tied everything together into a real handheld. It taught me to check early on whether I could actually keep and use every part, not just whether it would work.</p>
-        <p>If I did it again, I'd read the datasheets for every part before choosing them, and I'd confirm which parts I could take home before planning the final build. <span class="edit-note">[EDIT: add what you'd improve next, e.g. a backlit screen, and finally building the enclosure with battery power using a screen I own.]</span></p>
+        <p>If I did it again, I'd read the datasheets for every part before choosing them, and I'd confirm which parts I could take home before planning the final build.</p>
       </section>
 
       <nav class="project-footer-nav" aria-label="Project navigation">
