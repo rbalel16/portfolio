@@ -755,3 +755,19 @@ span.edit-note { display: inline; padding: 0.1rem 0.35rem; line-height: 2; -webk
 @media (prefers-reduced-motion: reduce) {
   .part-card, .part-card:hover { transition: none; transform: none; }
 }
+
+/* 2x2 photo grid (Discovery game screens); one column on phones */
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+  margin: 1.5rem 0;
+  align-items: start;
+}
+.figure-grid .figure { margin: 0; }
+.figure-grid .figure-img { width: 100%; }
+.figure-grid .figure-img img { width: 100%; max-height: none; border-radius: var(--radius); }
+.figure-grid .figure-img.img-missing { aspect-ratio: 4 / 3; }
+@media (max-width: 520px) {
+  .figure-grid { grid-template-columns: 1fr; }
+}

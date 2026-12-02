@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Discovery Project | Rahul Balel</title>
   <meta name="description" content="Rahul Balel's ECE 1100 Discovery Project: an Arduino LCD arcade game console and reaction tester.">
-  <link rel="stylesheet" href="../css/style.css?v=2">
+  <link rel="stylesheet" href="../css/style.css?v=3">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -67,10 +67,10 @@
         </ul>
 
         <figure class="figure">
-          <div class="img-frame figure-img" data-label="[PHOTO: assets/images/discovery/parts-layout.jpg]">
-            <img src="../assets/images/discovery/parts-layout.jpg" alt="Project components: Arduino Mega 2560, 16x2 LCD, tactile buttons and jumper wires">
+          <div class="img-frame figure-img" data-label="[PHOTO: assets/images/discovery/hello-lcd.jpg]">
+            <img src="../assets/images/discovery/hello-lcd.jpg" alt="Arduino Mega, LCD and buttons wired together on a breadboard, with the LCD showing &quot;Hello, Rahul! LCD works :)&quot;">
           </div>
-          <figcaption>All the parts laid out: Arduino Mega, LCD, buttons, jumper wires</figcaption>
+          <figcaption>All my parts wired together, with the LCD showing “Hello, Rahul! LCD works :)”</figcaption>
         </figure>
       </section>
 
@@ -79,14 +79,6 @@
         <h2 id="progress-h">Project Progress</h2>
 
         <h3>What I built</h3>
-        <figure class="figure">
-          <div class="img-frame figure-img" data-label="[PHOTO: assets/images/discovery/lcd-game-running.jpg]">
-            <img src="../assets/images/discovery/lcd-game-running.jpg" alt="Arduino Mega and breadboard with a 16x2 LCD showing the dino game">
-          </div>
-          <figcaption>The finished build running the dino game</figcaption>
-        </figure>
-
-        <h3>Parts</h3>
         <ul class="parts-grid">
           <li class="part-card">
             <span class="part-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg></span>
@@ -133,12 +125,32 @@
           <li><strong>Power button:</strong> holding the power-symbol button for 2 seconds puts the Arduino into deep sleep and blanks the screen. Pressing it again wakes it up.</li>
         </ul>
 
-        <figure class="figure">
-          <div class="img-frame figure-img" data-label="[PHOTO: assets/images/discovery/reaction-test.jpg]">
-            <img src="../assets/images/discovery/reaction-test.jpg" alt="LCD showing a reaction time result in milliseconds">
-          </div>
-          <figcaption>Reaction tester screen showing a time in ms</figcaption>
-        </figure>
+        <div class="figure-grid">
+          <figure class="figure">
+            <div class="img-frame figure-img" data-label="[PHOTO: assets/images/discovery/dino-game.jpg]">
+              <img src="../assets/images/discovery/dino-game.jpg" alt="LCD showing the dino game running, with the dinosaur and a cactus">
+            </div>
+            <figcaption>Dino Runner in action</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="img-frame figure-img" data-label="[PHOTO: assets/images/discovery/reaction-ready.jpg]">
+              <img src="../assets/images/discovery/reaction-ready.jpg" alt="LCD showing the reaction tester start screen telling the player to get ready">
+            </div>
+            <figcaption>Reaction tester: get ready</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="img-frame figure-img" data-label="[PHOTO: assets/images/discovery/reaction-go.jpg]">
+              <img src="../assets/images/discovery/reaction-go.jpg" alt="LCD showing the reaction tester GO! screen">
+            </div>
+            <figcaption>Reaction tester: GO! (press now)</figcaption>
+          </figure>
+          <figure class="figure">
+            <div class="img-frame figure-img" data-label="[PHOTO: assets/images/discovery/reaction-result.jpg]">
+              <img src="../assets/images/discovery/reaction-result.jpg" alt="LCD showing the reaction time result and best time in milliseconds">
+            </div>
+            <figcaption>Reaction tester: my time and best time</figcaption>
+          </figure>
+        </div>
 
         <h3>Wiring (Arduino Mega → LCD)</h3>
         <div class="table-wrap">
