@@ -37,50 +37,179 @@
         <h1>Discovery Project</h1>
       </header>
 
-      <section class="section prose" aria-labelledby="summary">
-        <h2 id="summary">Arduino LCD Arcade Game Console &amp; Reaction Tester</h2>
-        <p><strong>ECE 1100 Discovery Project · Georgia Tech</strong></p>
-        <p>For my Discovery Project, I’m building a handheld retro gaming console powered by an Arduino and a 16x2 LCD display. Players use color-coded tactile pushbuttons to play mini games drawn right on the screen. In the main game, you jump over obstacles that keep coming at you while the console keeps your score.</p>
+      <!-- Section nav: sticks under the site header. Links jump to each section;
+           the current section is highlighted by the small script at the bottom. -->
+      <nav class="section-nav" aria-label="Page sections">
+        <ol>
+          <li><a href="#idea">The Idea and the Journey</a></li>
+          <li><a href="#progress">Project Progress</a></li>
+          <li><a href="#skills">ECE Skills I Gained</a></li>
+          <li><a href="#experience">Overall Experience</a></li>
+        </ol>
+      </nav>
 
-        <h3>Key features</h3>
+      <!-- ===== 1. THE IDEA AND THE JOURNEY ===== -->
+      <section class="section prose discovery-section" id="idea" aria-labelledby="idea-h">
+        <h2 id="idea-h">The Idea and the Journey</h2>
+
+        <h3>The original pitch</h3>
+        <p>My original pitch was an <em>Arduino LCD Arcade Game Console and Reaction Tester</em>: a handheld console built around an Arduino Uno or Nano and a 16x2 LCD, with color-coded tactile buttons, a buzzer for sound effects, 9V battery power, and a 3D-printed enclosure. It would run retro-style mini games on the LCD and include a reaction-time mode that measures how fast you press a button, down to the millisecond.</p>
+
+        <h3>Narrowing the idea</h3>
+        <p>As I planned it out, I focused on one game everyone recognizes: a Gameboy-style handheld running my own version of the Google Chrome dinosaur game, with the reaction tester kept as a second mode.</p>
+
+        <h3>How the hardware changed</h3>
+        <p>The parts list changed several times, and each change taught me something:</p>
         <ul>
-          <li><strong>Custom sprites:</strong> The player and obstacle graphics are custom bitmapped characters, sent to the LCD over a parallel digital bus.</li>
-          <li><strong>Responsive controls:</strong> Debounced pushbutton inputs are designed to give zero false triggers and no noticeable input lag.</li>
-          <li><strong>Reaction-time mode:</strong> A separate reflex mode measures how fast you press a button, down to the millisecond.</li>
-          <li><strong>Sound effects:</strong> A buzzer plays different tones for jumps, score milestones, and collisions. The tones use non-blocking timing, so the game never pauses for sound.</li>
-          <li><strong>Fully portable:</strong> It runs on 9V battery power without a computer, inside a custom 3D-printed enclosure.</li>
+          <li><strong>20x4 LCD:</strong> I first planned a larger 20x4 character LCD to give the game more room.</li>
+          <li><strong>Arduino Mega + 3.12" OLED:</strong> I then switched to an Arduino Mega 2560 and a Newhaven NHD-3.12-25664 graphic OLED (256x64 pixels, SSD1322 controller) so I could draw real pixel graphics. Reading the datasheets showed two problems: the OLED runs on 3.3V logic while the Mega outputs 5V signals, and with every pixel lit the OLED can draw around 310 mA, while the Mega's 3.3V pin is rated for only 50 mA. Making it work safely would have needed a level shifter and a separate 3.3V power supply that I didn't have.</li>
+          <li><strong>Final choice, a 16x2 character LCD:</strong> I switched to a Sunlike SC1602A 16x2 character LCD (HD44780-compatible). It runs on 5V like the Mega, so it connects directly with no extra parts. That brought me back to the display from my original pitch, but with a much better understanding of <em>why</em> it was the right choice.</li>
         </ul>
 
-        <p><strong>Built with:</strong> Arduino Mega, 16x2 LCD, SPST pushbuttons, buzzer, LEDs, breadboard, and a 3D-printed PLA enclosure. I prototyped it at Georgia Tech’s Interdisciplinary Design Commons (the Hive).</p>
-        <p><strong>Skills developed:</strong> Parallel bus interfacing · Digital input conditioning (debouncing) · Non-blocking embedded programming · Physical prototyping · Bench diagnostics</p>
+        <figure class="figure">
+          <div class="img-frame figure-img" data-label="[PHOTO: assets/images/discovery/parts-layout.jpg]">
+            <img src="../assets/images/discovery/parts-layout.jpg" alt="Project components: Arduino Mega 2560, 16x2 LCD, tactile buttons and jumper wires">
+          </div>
+          <figcaption>All the parts laid out: Arduino Mega, LCD, buttons, jumper wires</figcaption>
+        </figure>
       </section>
 
-      <!-- ===== IMAGE GALLERY =====
-           Put photos at assets/images/discovery-1.jpg, -2.jpg, -3.jpg (real JPEGs,
-           not iPhone HEIC), then replace the alt text and captions and delete
-           class="placeholder" from each <figcaption>. -->
-      <section class="section" aria-labelledby="gallery">
-        <h2 id="gallery">Gallery</h2>
-        <div class="gallery">
-          <figure>
-            <div class="img-frame" data-label="[YOUR OWN PHOTO: assets/images/discovery-1.jpg]">
-              <img src="../assets/images/discovery-1.jpg" alt="[ALT TEXT: describe your photo of the project]" loading="lazy">
-            </div>
-            <figcaption class="placeholder">[CAPTION 1: your own photo of the project]</figcaption>
-          </figure>
-          <figure>
-            <div class="img-frame" data-label="[IMAGE: assets/images/discovery-2.jpg]">
-              <img src="../assets/images/discovery-2.jpg" alt="[ALT TEXT: describe image 2]" loading="lazy">
-            </div>
-            <figcaption class="placeholder">[CAPTION 2]</figcaption>
-          </figure>
-          <figure>
-            <div class="img-frame" data-label="[IMAGE: assets/images/discovery-3.jpg]">
-              <img src="../assets/images/discovery-3.jpg" alt="[ALT TEXT: describe image 3]" loading="lazy">
-            </div>
-            <figcaption class="placeholder">[CAPTION 3]</figcaption>
-          </figure>
+      <!-- ===== 2. PROJECT PROGRESS ===== -->
+      <section class="section prose discovery-section" id="progress" aria-labelledby="progress-h">
+        <h2 id="progress-h">Project Progress</h2>
+
+        <h3>What I built</h3>
+        <figure class="figure">
+          <div class="img-frame figure-img" data-label="[PHOTO: assets/images/discovery/lcd-game-running.jpg]">
+            <img src="../assets/images/discovery/lcd-game-running.jpg" alt="Arduino Mega and breadboard with a 16x2 LCD showing the dino game">
+          </div>
+          <figcaption>The finished build running the dino game</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Part</th><th scope="col">Role</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Arduino Mega 2560</td><td>Microcontroller that runs the game</td></tr>
+              <tr><td>Sunlike SC1602A 16x2 LCD</td><td>Display, driven in 4-bit parallel mode</td></tr>
+              <tr><td>12 mm tactile button (pin D2)</td><td>Jump / select button</td></tr>
+              <tr><td>Adafruit illuminated power-symbol button (pin D3)</td><td>Menu button; hold for 2 seconds to turn off</td></tr>
+              <tr><td>MB-102 solderless breadboard</td><td>Prototyping board for all connections</td></tr>
+            </tbody>
+          </table>
         </div>
+
+        <h3>Features</h3>
+        <ul>
+          <li><strong>Menu:</strong> choose between the two modes with the power-symbol button, start with the jump button.</li>
+          <li><strong>Dino Runner:</strong> custom 5x8-pixel sprites for the dinosaur (a two-frame running animation) and the cactus. Cacti spawn randomly with a guaranteed gap, the dino jumps to the top row to clear them, the score shows in the corner, the game speeds up every 5 points, and it tracks your best score.</li>
+          <li><strong>Reaction Tester:</strong> waits a random 1.5 to 4 seconds, shows "GO!", and measures how fast you press the button in milliseconds. It catches presses that come too early and remembers your best time.</li>
+          <li><strong>Power button:</strong> holding the power-symbol button for 2 seconds puts the Arduino into deep sleep and blanks the screen. Pressing it again wakes it up.</li>
+        </ul>
+
+        <figure class="figure">
+          <div class="img-frame figure-img" data-label="[PHOTO: assets/images/discovery/reaction-test.jpg]">
+            <img src="../assets/images/discovery/reaction-test.jpg" alt="LCD showing a reaction time result in milliseconds">
+          </div>
+          <figcaption>Reaction tester screen showing a time in ms</figcaption>
+        </figure>
+
+        <h3>Wiring (Arduino Mega → LCD)</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">LCD pin</th><th scope="col">Signal</th><th scope="col">Connected to</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>VSS (ground)</td><td>GND</td></tr>
+              <tr><td>2</td><td>VDD (power)</td><td>5V</td></tr>
+              <tr><td>3</td><td>V0 (contrast)</td><td>GND</td></tr>
+              <tr><td>4</td><td>RS (register select)</td><td>D7</td></tr>
+              <tr><td>5</td><td>R/W</td><td>GND (write only)</td></tr>
+              <tr><td>6</td><td>E (enable)</td><td>D8</td></tr>
+              <tr><td>11 to 14</td><td>D4 to D7 (data)</td><td>D9 to D12</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="figure">
+          <div class="img-frame figure-img" data-label="[PHOTO: assets/images/discovery/wiring-diagram.png]">
+            <img src="../assets/images/discovery/wiring-diagram.png" alt="Breadboard wiring diagram for the Arduino Mega, buttons and LCD">
+          </div>
+          <figcaption>Wiring diagram of the breadboard</figcaption>
+        </figure>
+
+        <h3>Compared to my pitch</h3>
+        <p>Goals I met:</p>
+        <ul>
+          <li>The Arduino drives the LCD over a parallel bus and displays custom bitmapped player and obstacle sprites.</li>
+          <li>The player jumps over advancing obstacles and keeps a running score, using debounced buttons.</li>
+          <li>The reaction-time mode measures and displays button response time to the millisecond.</li>
+        </ul>
+        <p>Goals that changed or are still in progress:</p>
+        <ul>
+          <li><strong>Sound effects:</strong> canceled. As the game came together, I realized it didn't need sound. The visuals and button feedback already made it clear when you jumped, scored or crashed, so a buzzer would have added wiring and code without making the game better.</li>
+          <li><strong>3D-printed Gameboy enclosure:</strong> canceled (see "A Setback" below).</li>
+          <li><strong>9V battery power:</strong> canceled along with the enclosure. Battery power was only needed so the finished handheld could run untethered inside its case. Without the enclosure, the device stays on the breadboard and runs from USB power instead.</li>
+        </ul>
+
+        <h3>A setback: canceling the Gameboy enclosure</h3>
+        <p>The final stage of my plan was to assemble everything into a retro Gameboy-style handheld, with a 3D-printed case designed around the screen and buttons. Unfortunately, I found out I wasn't allowed to take the LCD screen out of the Hive, so the finished handheld could never leave the lab as one complete device.</p>
+        <p>Because of that, I decided to cancel the enclosure and physical model. Designing and printing a case for a device I couldn't actually put together and take with me felt like a waste of material. Canceling the enclosure also meant canceling 9V battery power, since the battery's only purpose was to let the handheld run on its own inside the case. It was disappointing to drop the part of the project that would have made it look like a real Gameboy, but the electronics and software, which are the core of the project, are complete and working on the breadboard.</p>
+
+        <h3>Problems I ran into and what I learned</h3>
+        <ul>
+          <li><strong>The OLED didn't match the Arduino.</strong> Mismatched voltages and current limits would have damaged parts. I learned to check a component's logic level and current draw in its datasheet <em>before</em> wiring it.</li>
+          <li><strong>The button didn't fit the breadboard.</strong> My 12 mm button's legs were too far apart to sit across the breadboard's center gap the usual way, so I had to work out a different placement (rows d and g).</li>
+          <li><strong>A button that never registered.</strong> The breadboard prints column numbers in opposite directions on each side, and its power rails are split in the middle, so a ground wire wasn't actually connected. I wrote a small test program that printed each button's state to the Serial Monitor, then isolated the problem by connecting the signal wire straight to ground. That narrowed it down to the ground path.</li>
+          <li><strong>A momentary "power" button.</strong> The power-symbol button can't hold power on like a real switch. Instead of giving up on it, I used it in software: a long press puts the microcontroller into deep sleep, and an interrupt on its pin wakes it back up.</li>
+          <li><strong>Building before the display was ready.</strong> While I was waiting on a working display, I built and tested the full game logic using text output in the Serial Monitor, so when the LCD arrived I only had to change how the game is drawn.</li>
+        </ul>
+      </section>
+
+      <!-- ===== 3. ECE SKILLS I GAINED ===== -->
+      <section class="section prose discovery-section" id="skills" aria-labelledby="skills-h">
+        <h2 id="skills-h">ECE Skills I Gained</h2>
+        <ul>
+          <li><strong>Parallel bus interfacing:</strong> driving an HD44780-style LCD in 4-bit mode (RS, E and four data lines), tying R/W low for write-only operation, and loading custom characters into the display's memory for game sprites.</li>
+          <li><strong>Digital input conditioning:</strong> using internal pull-up resistors, software debouncing, detecting the exact moment a button is pressed, telling a short tap from a long hold, and timestamping presses so reaction times are accurate.</li>
+          <li><strong>Reading datasheets for compatibility:</strong> checking supply voltage, logic levels and current limits before connecting parts, which is what ruled out the OLED.</li>
+          <li><strong>Prototyping and bench diagnostics:</strong> understanding how a breadboard is connected internally (columns, the center gap, split power rails) and debugging step by step with test programs and isolation tests.</li>
+          <li><strong>Low-power design:</strong> putting the microcontroller into power-down sleep and waking it with an external interrupt.</li>
+        </ul>
+
+        <!-- Collapsible code block. Remove "open" to start it collapsed. -->
+        <details class="code-block" open>
+          <summary><h3>Code excerpt: debounced button press detection</h3></summary>
+          <pre><code class="language-cpp">// Returns true once, at the moment a button is pressed
+bool wasPressed(Button &amp;b) {
+  bool reading = digitalRead(b.pin);
+  unsigned long now = millis();
+  if (reading != b.lastRead) {
+    b.lastRead = reading;
+    b.lastChange = now;
+  }
+  if (now - b.lastChange &gt;= DEBOUNCE_MS &amp;&amp; reading != b.stable) {
+    b.stable = reading;
+    return b.stable == LOW;
+  }
+  return false;
+}</code></pre>
+        </details>
+      </section>
+
+      <!-- ===== 4. OVERALL EXPERIENCE ===== -->
+      <section class="section prose discovery-section" id="experience" aria-labelledby="experience-h">
+        <h2 id="experience-h">Overall Experience</h2>
+
+        <p class="edit-note">[EDIT: Read this and rewrite it in your own words. It's a starting draft.]</p>
+
+        <p>Coming into this project, most of my experience was on the software side, writing robot code for VEX. This project pushed me into the hardware side of computer engineering. My code could be perfect and still not work because of one wire in the wrong breadboard column.</p>
+        <p>The biggest lesson was how much the hardware choices drive everything else. Changing the display three times taught me more about voltages, current limits and communication protocols than any single plan would have. It also taught me to test in small steps: I got the buttons working on their own first, then the game logic in the Serial Monitor, then the display, so every problem I hit was easy to isolate.</p>
+        <p>Not being able to finish the Gameboy enclosure was the most frustrating part, since it was the piece that would have tied everything together into a real handheld. It taught me to check early on whether I could actually keep and use every part, not just whether it would work.</p>
+        <p>If I did it again, I'd read the datasheets for every part before choosing them, and I'd confirm which parts I could take home before planning the final build. <span class="edit-note">[EDIT: add what you'd improve next, e.g. a backlit screen, and finally building the enclosure with battery power using a screen I own.]</span></p>
       </section>
 
       <nav class="project-footer-nav" aria-label="Project navigation">
@@ -102,5 +231,59 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script>
+    // Highlight the section-nav link for the section currently on screen.
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll(".section-nav a"));
+      var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+      function update() {
+        var offset = navBottom() + 40, current = 0;
+        sections.forEach(function (sec, i) {
+          if (sec && sec.getBoundingClientRect().top - offset <= 0) current = i;
+        });
+        // At the very bottom of the page, highlight the last section.
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections.length - 1;
+        links.forEach(function (a, i) {
+          if (i === current) {
+            if (!a.hasAttribute("aria-current")) {
+              a.setAttribute("aria-current", "true");
+              // On narrow screens, slide the highlighted link into view in the nav row.
+              var row = a.closest("ol");
+              if (row && row.scrollWidth > row.clientWidth) {
+                row.scrollLeft = a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2;
+              }
+            }
+          } else {
+            a.removeAttribute("aria-current");
+          }
+        });
+      }
+      // Jump to a section with its big heading just below the sticky nav.
+      // Measures the real header/nav heights so it works at any zoom level or font size.
+      var nav = document.querySelector(".section-nav");
+      var header = document.querySelector(".site-header");
+      function navBottom() {
+        var headerH = header ? header.offsetHeight : 0;
+        nav.style.top = headerH + "px";
+        return headerH + nav.offsetHeight;
+      }
+      links.forEach(function (a, i) {
+        a.addEventListener("click", function (e) {
+          var sec = sections[i];
+          var heading = sec && sec.querySelector("h2");
+          if (!heading) return;
+          e.preventDefault();
+          var y = heading.getBoundingClientRect().top + window.scrollY - navBottom() - 16;
+          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+          if (history.replaceState) history.replaceState(null, "", a.getAttribute("href"));
+        });
+      });
+      navBottom();
+      window.addEventListener("resize", navBottom);
+      window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    })();
+  </script>
 </body>
 </html>

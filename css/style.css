@@ -542,3 +542,139 @@ a:hover { color: var(--accent-dark); }
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
 }
+
+/* ---------- Discovery Project feature ---------- */
+/* Sticky section nav: sits just under the site header (68px + 3px gold border). */
+.section-nav {
+  position: sticky;
+  top: calc(var(--header-height) + 3px);
+  z-index: 40;
+  margin: 0 -1.25rem;
+  padding: 0.6rem 1.25rem;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--border);
+}
+.section-nav ol {
+  list-style: none;
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.section-nav ol::-webkit-scrollbar { display: none; }
+.section-nav a {
+  display: block;
+  white-space: nowrap;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--navy);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--bg);
+}
+.section-nav a:hover { border-color: var(--gold); background: var(--bg-alt); }
+.section-nav a[aria-current="true"] { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+/* Jumped-to sections land below the site header + section nav */
+.discovery-section { scroll-margin-top: calc(var(--header-height) + 70px); }
+.discovery-section h3 { margin-top: 1.6rem; }
+
+/* Inline figures: show the whole photo; a 16:9 labelled box while it's missing */
+.figure { margin: 1.5rem 0; }
+.figure-img { width: fit-content; max-width: 100%; }
+.figure-img img { width: auto; height: auto; max-width: 100%; max-height: 520px; }
+.figure-img.img-missing { width: 100%; aspect-ratio: 16 / 9; }
+.figure figcaption {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+}
+
+/* Tables: scroll sideways inside their own box on narrow screens */
+.table-wrap {
+  overflow-x: auto;
+  margin: 1.25rem 0 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.97rem;
+  line-height: 1.5;
+}
+.data-table th, .data-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.data-table th {
+  background: var(--navy);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.data-table tbody tr:nth-child(even) { background: var(--bg-alt); }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+
+/* Collapsible code block (native <details>, no JavaScript) */
+.code-block {
+  margin: 1.75rem 0 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.code-block summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-alt);
+  cursor: pointer;
+  list-style: none;
+}
+.code-block summary::-webkit-details-marker { display: none; }
+.code-block summary::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+  flex: none;
+}
+.code-block[open] summary::before { transform: rotate(45deg); }
+.code-block summary h3 { margin: 0; font-size: 1.05rem; }
+.code-block pre {
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  background: var(--navy);
+  color: #f3f1e8;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  tab-size: 2;
+}
+
+/* [EDIT: ...] reminders: highlighted so unfinished spots are easy to spot */
+.edit-note {
+  background: #f6f0da;
+  border: 2px dashed var(--gold);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  color: var(--navy);
+  font-weight: 600;
+}
+span.edit-note { display: inline; padding: 0.1rem 0.35rem; line-height: 2; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+@media (prefers-reduced-motion: reduce) {
+  .code-block summary::before { transition: none; }
+}
