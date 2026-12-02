@@ -22,7 +22,7 @@ const PROJECTS = [
   {
     title: "Discovery Project",
     description: "Arduino LCD Arcade Game Console & Reaction Tester",
-    thumbnail: "assets/images/discovery-thumb.jpg",
+    thumbnail: "assets/images/discovery-thumb.png?v=2",
     thumbnailAlt: "Chalkboard drawing of a progress bar labeled Work in Progress",
     link: "projects/discovery-project.html",
     featured: true
